@@ -8,7 +8,8 @@ Commons Attribution-NonCommercial-NoDerivatives 4.0 International License
 
 This covers:
 
-- the rendered video files attached to this repository's releases;
+- the rendered video files attached to this repository's releases or embedded
+  in its README;
 - the still images in media/;
 - the soundtrack (public/audio/film.m4a);
 - the caption and on-screen text contained in src/data/captions.json,

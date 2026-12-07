@@ -2,13 +2,15 @@
 
 **A code-generated animated explainer for the preprint _MAIS: an in-vitro sandbox enables adaptive neuromodulation via scalable neural interfaces_ (Chen H. et al., bioRxiv 2025).**
 
-[Watch the film](https://github.com/brainintelli/MAIS-Three-Translations/releases) · [Preprint on bioRxiv](https://doi.org/10.1101/2025.03.15.641656) · [Preprint PDF in this repository](paper/) · [中文说明](README.zh-CN.md)
+[Full-quality video](https://github.com/brainintelli/MAIS-Three-Translations/releases) · [Preprint on bioRxiv](https://doi.org/10.1101/2025.03.15.641656) · [Preprint PDF in this repository](paper/) · [中文说明](README.zh-CN.md)
 
-![Opening shot: lab-grown neural tissue on a microelectrode array, with one card dealt as a pulse](media/01-opening.jpg)
+https://github.com/user-attachments/assets/2ea3e7a3-9bee-4f81-80a4-c51c8d30f023
 
 The film is 2 minutes 28 seconds long, has no narration and tells the paper's card-game protocol through captions and pictures. It follows one idea: living tissue and a computer need a shared code. The film reads the three modules of the paper's closed loop (stimulus encoding, response decoding, adaptive feedback) as three translations: **where** a pulse lands, **how many** spikes follow, and **in what rhythm** the tissue is stimulated afterwards.
 
 Every frame is drawn by code: three.js for the 3D scene, with an HTML and SVG layer on top for captions, labels and cards. The picture is a pure function of time: on the same machine, the same moment always renders the same pixels. The story web page and the exported video run on the same timeline.
+
+![Opening shot: lab-grown neural tissue on a microelectrode array, with one card dealt as a pulse](media/01-opening.jpg)
 
 ## The eight chapters
 
@@ -43,7 +45,7 @@ Please read the film with these limits in mind.
 
 ## Watch it
 
-- **Video:** the English cut with sound is attached to the [latest release](https://github.com/brainintelli/MAIS-Three-Translations/releases).
+- **Video:** the English cut plays at the top of this page (720p, with sound). The full-quality 1080p file is attached to the [latest release](https://github.com/brainintelli/MAIS-Three-Translations/releases).
 - **Web page:** build and serve it locally (below). The page has a chapter bar, play and pause, a language switch (Chinese, English, or both) and a sound switch that is off by default.
 
 ![Chapter 7: a third tissue in the judge's seat, with every signal passing through the computer](media/12-players-and-a-judge.jpg)

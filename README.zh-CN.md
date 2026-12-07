@@ -2,13 +2,15 @@
 
 **为预印本 _MAIS: an in-vitro sandbox enables adaptive neuromodulation via scalable neural interfaces_（Chen H. et al., bioRxiv 2025）做的可视化动画，画面全部由代码生成。**
 
-[看片](https://github.com/brainintelli/MAIS-Three-Translations/releases) · [bioRxiv 上的预印本](https://doi.org/10.1101/2025.03.15.641656) · [仓库里的预印本 PDF](paper/) · [English](README.md)
+[高清视频下载](https://github.com/brainintelli/MAIS-Three-Translations/releases) · [bioRxiv 上的预印本](https://doi.org/10.1101/2025.03.15.641656) · [仓库里的预印本 PDF](paper/) · [English](README.md)
 
-![开场：芯片上的人类神经组织，一张牌化成一次刺激](media/01-opening.jpg)
+https://github.com/user-attachments/assets/2ea3e7a3-9bee-4f81-80a4-c51c8d30f023
 
 全片 2 分 28 秒，没有旁白，用字幕和画面讲论文里的“打牌”流程。全片只讲一件事：活组织和计算机之间需要一套共同的编码。论文的闭环有三个模块（刺激编码、响应解码、自适应反馈），片子把它们读作三次翻译：电脉冲打在**哪里**、随后放电**多少**次、之后的刺激是什么**节律**。
 
 每一帧都由代码画出：三维场景用 three.js，上面叠一层 HTML 和 SVG，画字幕、标注和卡片。画面是时间的纯函数：在同一台机器上，同一时刻永远渲染出同样的像素。故事网页和导出的视频用的是同一条时间线。
+
+![开场：芯片上的人类神经组织，一张牌化成一次刺激](media/01-opening.jpg)
 
 ## 八章
 
@@ -43,7 +45,7 @@
 
 ## 怎么看
 
-- **视频**：英文有声版挂在[最新的 release](https://github.com/brainintelli/MAIS-Three-Translations/releases) 上。
+- **视频**：本页顶部可以直接播放英文版（720p，有声）。1080p 的高清文件挂在[最新的 release](https://github.com/brainintelli/MAIS-Three-Translations/releases) 上。
 - **网页**：在本机构建后打开（见下）。页面有章节时间条、播放暂停、语言切换（中文、英文、双语）和声音开关（默认关）。
 
 ![第 7 章：第三块组织坐上裁判的位置，每个信号都经过计算机](media/12-players-and-a-judge.jpg)
