@@ -1,0 +1,57 @@
+{
+  "name": "mais-three-translations",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Three Translations: a code-generated animated explainer for the MAIS preprint",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --port 5183 --strictPort",
+    "bake": "node scripts/bake.ts",
+    "fonts": "node scripts/build-fonts.mjs",
+    "prebuild": "npm run bake && npm run fonts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5184 --strictPort",
+    "export": "node export/render.mjs --name film",
+    "export:en": "node export/render.mjs --name film-en --query lang=en",
+    "check": "node scripts/check.mjs",
+    "check:flash": "node scripts/check-flash.mjs out/film.mp4",
+    "check:flash:en": "node scripts/check-flash.mjs out/film-en.mp4",
+    "verify": "node export/render.mjs --verify",
+    "verify:en": "node export/render.mjs --verify --name film-en --query lang=en",
+    "stills": "node export/render.mjs --stills --name film",
+    "stills:en": "node export/render.mjs --stills --name film-en --query lang=en",
+    "facts": "node scripts/facts-table.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "player-check": "node scripts/player-check.mjs",
+    "fps": "node scripts/fps.mjs",
+    "export:m0": "node export/render.mjs --name m0 --query clip=m0",
+    "audio": "node scripts/build-audio.ts",
+    "audio:sample": "node scripts/build-audio.ts --sample",
+    "audio:compare": "node scripts/build-audio.ts --compare",
+    "audio:stale": "node scripts/build-audio.ts --stale",
+    "export:m1b": "node export/render.mjs --name m1b --query clip=m1b",
+    "stills:m1b": "node export/render.mjs --stills --name m1b --query clip=m1b",
+    "verify:m1b": "node export/render.mjs --verify --name m1b --query clip=m1b",
+    "export:m1b:en": "node export/render.mjs --name m1b-en --query \"clip=m1b&lang=en\"",
+    "stills:m1b:en": "node export/render.mjs --stills --name m1b-en --query \"clip=m1b&lang=en\"",
+    "verify:m1b:en": "node export/render.mjs --verify --name m1b-en --query \"clip=m1b&lang=en\"",
+    "sample:m1b": "node scripts/mux-sample.mjs"
+  },
+  "dependencies": {
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/noto-sans-sc": "5.3.1",
+    "@types/three": "0.171.0",
+    "puppeteer-core": "26.0.0",
+    "subset-font": "2.10.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

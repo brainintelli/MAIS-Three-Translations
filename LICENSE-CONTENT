@@ -1,0 +1,36 @@
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+
+Copyright (c) 2026 Brainintelli
+
+The film "Three Translations" and its content are licensed under the Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International License
+(CC BY-NC-ND 4.0).
+
+This covers:
+
+- the rendered video files attached to this repository's releases;
+- the still images in media/;
+- the soundtrack (public/audio/film.m4a);
+- the caption and on-screen text contained in src/data/captions.json,
+  src/data/captions.short.json and src/ui/strings.ts.
+
+You may copy and share these materials in any medium or format, for
+non-commercial purposes only, provided that you give appropriate credit, link
+to the license and do not distribute modified versions.
+
+Suggested credit: "Three Translations", a visualization by Brainintelli of
+Chen H. et al., "MAIS: an in-vitro sandbox enables adaptive neuromodulation
+via scalable neural interfaces", bioRxiv 2025,
+https://doi.org/10.1101/2025.03.15.641656
+
+License text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+This file does not cover:
+
+- the source code, including the code around the text in the files named
+  above, which is licensed under MIT (see LICENSE);
+- the preprint PDF in paper/, which belongs to its authors (see paper/README.md);
+- the fonts in public/fonts/, which keep their own licenses;
+- the Brainintelli name and logo (public/brand/), which are not licensed for reuse.
+
+See THIRD_PARTY_NOTICES.md for the last two.

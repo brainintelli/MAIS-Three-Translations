@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+type: software
+title: "Three Translations: a code-generated animated explainer for the MAIS preprint"
+message: "If you use or discuss this visualization, please cite the preprint it explains."
+authors:
+  - name: "Brainintelli"
+repository-code: "https://github.com/brainintelli/MAIS-Three-Translations"
+license:
+  - MIT
+  - CC-BY-NC-ND-4.0
+preferred-citation:
+  type: article
+  title: "MAIS: an in-vitro sandbox enables adaptive neuromodulation via scalable neural interfaces"
+  authors:
+    - family-names: Chen
+      given-names: Haoman
+    - family-names: Chen
+      given-names: Fanxuan
+    - family-names: Chen
+      given-names: Xinyu
+    - family-names: Liu
+      given-names: Yang
+    - family-names: Xu
+      given-names: Junpeng
+    - family-names: Li
+      given-names: Jiajun
+    - family-names: Bao
+      given-names: Xueying
+    - family-names: Chen
+      given-names: Yuzhe
+    - family-names: Sun
+      given-names: Haojun
+    - family-names: Jiang
+      given-names: Jiaju
+    - family-names: Ye
+      given-names: Fangzhou
+    - family-names: Su
+      given-names: Jianzhong
+    - family-names: Yang
+      given-names: Gen
+    - family-names: Ye
+      given-names: Fangfu
+    - family-names: Wang
+      given-names: Zhouguang
+    - family-names: Liu
+      given-names: Liyu
+    - family-names: Hexige
+      given-names: Saiyin
+    - family-names: Li
+      given-names: Xiaokun
+    - family-names: Ma
+      given-names: Lixiang
+    - family-names: Shuai
+      given-names: Jianwei
+  journal: "bioRxiv"
+  status: preprint
+  year: 2025
+  doi: "10.1101/2025.03.15.641656"
+  url: "https://doi.org/10.1101/2025.03.15.641656"
+  notes: "Preprint, version 3, posted March 26, 2025. Not certified by peer review."

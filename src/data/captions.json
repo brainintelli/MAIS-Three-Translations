@@ -1,0 +1,19 @@
+[
+  {"id": "s01", "zh": "实验室培育的人类神经组织，\n在“打牌”。", "en": "Lab-grown human neural tissue, “playing” cards."},
+  {"id": "s02", "zh": "它贴在一块芯片上：\n26,400 个电极。", "en": "It rests on a chip with 26,400 electrodes."},
+  {"id": "s03", "zh": "电极能听也能说，规则在计算机里。", "en": "The electrodes listen and speak. A computer holds the rules."},
+  {"id": "s04a", "zh": "开局之前，\n先测出谁先放电、谁后响应。", "en": "Before the game, researchers map\nwhich units fire first and which respond later."},
+  {"id": "s04b", "zh": "刺激位和读出区，落在活跃的区域。", "en": "Stimulation sites and readout zones sit in active regions."},
+  {"id": "s05", "zh": "发牌：电脉冲打在哪，就是哪张牌。", "en": "Dealing: where the pulse lands decides which card is dealt."},
+  {"id": "s06", "zh": "出牌：哪个区放电最多，\n就算打出那个区的牌。", "en": "Playing: the card at the zone that fires most counts as played."},
+  {"id": "s07", "zh": "规则：打出最大的那张，才算对。", "en": "The rule: only the highest card counts as correct."},
+  {"id": "s08a", "zh": "算对：\n固定节律、同步的 50 Hz 刺激。", "en": "Counted correct: synchronized 50 Hz stimulation in a fixed pattern."},
+  {"id": "s08b", "zh": "算错：时间和强度都随机的刺激。", "en": "Counted wrong: stimulation with random timing and strength."},
+  {"id": "s09", "zh": "同样的流程，重复 240 轮。", "en": "The same routine, repeated for 240 rounds."},
+  {"id": "s10", "zh": "论文报告：长放电间隔在“奖励”\n刺激后略短，“惩罚”刺激后略长。", "en": "The paper reports that the longer gaps between spikes got slightly shorter after “reward” stimulation, and slightly longer after “punishment” stimulation."},
+  {"id": "s11", "zh": "论文报告：13 天后，\n高度同步的单元对增多。", "en": "The paper reports more\ntightly synchronized unit pairs after 13 days."},
+  {"id": "s12a", "zh": "一个、两个玩家：计算机当裁判。", "en": "One player, then two: the computer is the judge."},
+  {"id": "s12b", "zh": "第三块组织被放到裁判位。", "en": "A third tissue slice is put in the judge’s seat."},
+  {"id": "s12c", "zh": "它们互不相连，\n信号全靠计算机转达。", "en": "They are never connected to each other;\nthe computer relays every signal."},
+  {"id": "s13", "zh": "位置、数量、节律：\n活组织与计算机之间的一套编码。", "en": "Where, how many, in what rhythm:\na code between living tissue and a computer."}
+]

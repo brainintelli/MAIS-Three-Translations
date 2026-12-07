@@ -1,0 +1,156 @@
+@font-face { font-family: 'Noto Sans SC'; font-weight: 400; font-display: block; src: url('/fonts/noto-sans-sc-400.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans SC'; font-weight: 500; font-display: block; src: url('/fonts/noto-sans-sc-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: block; src: url('/fonts/inter-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: block; src: url('/fonts/inter-500.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: block; src: url('/fonts/plex-mono-500.woff2') format('woff2'); }
+
+/* 字号三级：字幕 44/31；标注 25/20；数字读出不小于 22。画面上没有小于 20 px 的字，
+   钢灰色只用于 22 px 以上；更小的英文用 80% 的冷白。 */
+:root {
+  --void: #05070b; --panel: #0b1017; --hairline: #1c2530; --platinum: #7e8794;
+  --amber: #ffb454; --cyan: #46d9ff; --white: #e6edf5; --steel: #8493a6;
+  --soft: rgba(230, 237, 245, 0.8);
+  --sans: 'Inter', 'Noto Sans SC', sans-serif;
+  --mono: 'IBM Plex Mono', 'Inter', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--void); overflow: hidden; }
+body { font-family: var(--sans); color: var(--white); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--void); }
+/* 网页里舞台钉在窗口上（fixed）：1920 宽的舞台不再撑大页面。手机上原来会把布局视口撑到一千多像素宽，算出的缩放和位置全错，打开是黑屏或只看到一角。
+   导出不动（还是 absolute），导出的画面逐字节不变 */
+body:not(.export) #stage { position: fixed; }
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+body.export #gl, body.export #stage { height: 1088px; }
+#ui { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#ui > * { position: absolute; }
+#mark { position: absolute; left: 1856px; top: 1080px; width: 64px; height: 8px; display: none; }
+body.export #mark { display: block; }
+body.export { width: 1920px; height: 1088px; }
+
+.scrim { left: 0; right: 0; bottom: 0; height: 340px; background: linear-gradient(to top, rgba(5, 7, 11, 0.94), rgba(5, 7, 11, 0.88) 50%, rgba(5, 7, 11, 0)); }
+.cap { left: 96px; bottom: 84px; }
+.cap .zh { white-space: pre-line; font-weight: 500; font-size: 44px; line-height: 1.3; letter-spacing: 0.01em; }
+.cap .en { font-weight: 400; font-size: 31px; line-height: 1.34; margin-top: 10px; }
+
+.meta { right: 96px; bottom: 84px; text-align: right; }
+.meta .zh { font-size: 22px; line-height: 1.4; color: var(--white); }
+.meta .en { font-size: 20px; line-height: 1.4; color: var(--soft); }
+.rate { right: 96px; bottom: 158px; text-align: right; font-size: 22px; color: var(--white); white-space: nowrap; }
+.rate b { font-family: var(--mono); font-weight: 500; margin-left: 10px; }
+.scalebar { right: 96px; bottom: 210px; height: 34px; }
+.scalebar i { position: absolute; right: 0; bottom: 0; height: 8px; border: 1.5px solid var(--white); border-top: 0; }
+.scalebar span { position: absolute; right: 0; bottom: 14px; font-family: var(--mono); font-weight: 500; font-size: 22px; white-space: nowrap; }
+
+.note { white-space: nowrap; }
+.note .zh { font-size: 25px; line-height: 1.35; font-weight: 500; }
+.note .en { font-size: 20px; line-height: 1.35; color: var(--soft); margin-top: 2px; }
+.note .sub { margin-top: 14px; font-size: 22px; font-weight: 400; }
+
+.count { white-space: nowrap; text-align: right; transform: translate(-100%, -100%); }
+.count .num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-weight: 500; font-size: 48px; line-height: 1; }
+.count .zh { font-size: 22px; margin-top: 10px; }
+.count .en { font-size: 20px; color: var(--soft); margin-top: 2px; }
+
+.zonelabel { font-family: var(--mono); font-weight: 500; font-size: 26px; transform: translate(0, -100%); white-space: nowrap; }
+
+.chapter { left: 96px; top: 84px; white-space: nowrap; }
+.chapter .zh { font-size: 30px; font-weight: 500; line-height: 1.2; }
+.chapter .en { font-size: 20px; color: var(--soft); margin-top: 2px; }
+.chapter .ticks { display: flex; gap: 8px; margin-bottom: 14px; }
+.chapter .ticks i { width: 44px; height: 3px; background: var(--steel); opacity: 0.45; }
+.chapter .ticks i.on { background: var(--white); opacity: 1; }
+
+.readout { right: 96px; top: 84px; text-align: right; white-space: nowrap; }
+.readout .num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-weight: 500; font-size: 64px; line-height: 1; }
+.readout .zh { font-size: 25px; font-weight: 500; margin-top: 12px; }
+.readout .en { font-size: 20px; color: var(--soft); margin-top: 2px; }
+
+/* 压在电极栅格上的标注：垫一块和背景同色的底（位置不变，底向外多出一圈） */
+.note.backed, .readout.backed { background: rgba(5, 7, 11, 0.8); box-shadow: 0 0 0 14px rgba(5, 7, 11, 0.8); }
+
+canvas.sk { left: 0; top: 0; width: 1920px; height: 1080px; }
+svg.ov { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+svg.ov text.idx { font-family: var(--mono); font-weight: 500; font-size: 24px; fill: var(--white); }
+
+.paper { left: 1024px; top: 110px; width: 800px; padding: 30px 40px 28px; background: rgba(11, 16, 23, 0.94); border: 1px solid #2a3542; }
+.paper .tag { font-size: 22px; color: var(--steel); display: flex; justify-content: space-between; align-items: baseline; }
+.paper .t-zh { font-size: 30px; font-weight: 500; margin-top: 8px; }
+.paper .t-en { font-size: 21px; color: var(--soft); margin-top: 4px; }
+.paper svg { display: block; margin-top: 24px; }
+.paper .src { margin-top: 16px; padding-top: 14px; border-top: 1px solid #2a3542; font-size: 20px; line-height: 1.5; color: var(--soft); }
+.paper .src b { font-weight: 500; color: var(--white); }
+.paper text { font-family: var(--sans); fill: var(--white); }
+.paper text.mono { font-family: var(--mono); font-weight: 500; }
+.paper text.soft { fill: rgba(230, 237, 245, 0.8); }
+
+.end { left: 0; top: 0; width: 1920px; height: 1080px; }
+.end .title { position: absolute; left: 96px; top: 210px; }
+.end .title .zh { font-size: 96px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.1; }
+.end .title .en { font-size: 38px; font-weight: 400; color: var(--steel); margin-top: 14px; }
+.end .title .sub { font-size: 24px; color: var(--soft); margin-top: 22px; }
+.end table { position: absolute; left: 96px; top: 500px; border-collapse: collapse; }
+.end td { padding: 0 0 22px 0; vertical-align: top; font-size: 24px; line-height: 1.45; }
+.end td.k { color: var(--steel); width: 170px; white-space: nowrap; }
+.end td.k small { display: block; font-size: 20px; color: var(--soft); }
+.end td.v { max-width: 1060px; }
+.end td.v .tn { font-variant-numeric: tabular-nums; }
+.end td.v small { display: block; font-size: 21px; color: var(--soft); margin-top: 6px; }
+.end .maker { position: absolute; left: 1404px; top: 222px; width: 420px; text-align: left; }
+.end .maker img { display: block; height: 150px; }
+.end .maker .zh { font-size: 25px; font-weight: 500; margin-top: 28px; }
+.end .maker .en { font-size: 20px; color: var(--soft); margin-top: 4px; }
+
+/* 单语版（?lang=en 或 ?lang=zh）：另一种文字整行不出现，留下的那一行升为主行。
+   英文比中文宽，升上来以后的字号按各自的位置定，仍然不小于 20 px。 */
+#ui.lang-en .zh, #ui.lang-zh .en { display: none; }
+#ui.lang-en .cap .en { font-weight: 500; font-size: 38px; line-height: 1.3; margin-top: 0; text-wrap: balance; white-space: pre-line; } /* balance：折行时各行差不多长，不在末行剩一个词；pre-line：字幕里写的换行在英文版里生效（双语版里英文是小字，一行放得下，换行不生效） */
+#ui.lang-en .meta .en { font-size: 22px; color: var(--white); }
+#ui.lang-en .note .en { font-size: 24px; font-weight: 500; color: var(--white); margin-top: 0; }
+#ui.lang-en .note .sub + .en { font-size: 22px; font-weight: 400; margin-top: 12px; }
+#ui.lang-en .count .en { font-size: 22px; color: var(--white); margin-top: 10px; }
+#ui.lang-en .chapter .en { font-size: 30px; font-weight: 500; line-height: 1.2; color: var(--white); margin-top: 0; }
+#ui.lang-en .readout .en { font-size: 25px; font-weight: 500; color: var(--white); margin-top: 12px; }
+#ui.lang-en .paper .t-zh { font-size: 27px; white-space: nowrap; }
+#ui.lang-en .end .title .en { font-size: 92px; font-weight: 500; line-height: 1.1; color: var(--white); margin-top: 0; }
+#ui.lang-en .end .maker .en { font-size: 24px; font-weight: 500; color: var(--white); margin-top: 28px; }
+
+/* dev：仅开发预览用的进度条，不进导出画面 */
+.hud { left: 0; right: 0; bottom: 0; height: 40px; pointer-events: auto; cursor: pointer; }
+.hud i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--white); opacity: 0.85; }
+.hud span { position: absolute; left: 96px; bottom: 12px; font-size: 20px; color: var(--steel); }
+
+/* 故事网页的播放控件（src/ui/player.ts）：章节时间条、播放 / 暂停、语言切换。是网页的外壳，不进导出画面。
+   淡入淡出由脚本逐帧设置透明度，这里不写过渡。播放 / 暂停键常驻（淡出时留半亮），其余控件淡出。 */
+#player { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+body.export #player { display: none; }
+#player > * { position: absolute; pointer-events: auto; }
+/* 淡掉以后（.idle）这些控件不接指针：点在那一带只落到外框上，只让控件重新出现，不会误跳、误切；常驻的播放键照常可点 */
+#player.idle .pl-corner > *, #player.idle .pl-bar > :not(.pl-play) { pointer-events: none; }
+/* 放着、控件淡掉时鼠标指针也藏起来（一动就回来）；只有放着的时候才会 .idle，暂停时不会藏 */
+#stage:has(#player.idle) { cursor: none; }
+/* 按钮字 20 px，用 80% 冷白（钢灰只用于 22 px 以上）；选中的用全白 */
+#player button { font-family: var(--sans); font-weight: 500; font-size: 20px; line-height: 1; color: var(--soft); background: none; border: 0; cursor: pointer; }
+/* 焦点框只画在不是用指针点到的按钮上（按 Tab 移到、从网页外面进来、读屏软件移到；.kbd 由 player.ts 在焦点到达时设）：
+   画框的按钮就是接空格、Enter 的按钮。用指针点过的按钮焦点还在，但不画框，空格也仍是播放 / 暂停 */
+#player button:focus, #player button:focus-visible { outline: none; }
+#player.kbd button:focus { outline: 2px solid var(--white); outline-offset: 2px; }
+.pl-corner { right: 96px; top: 24px; display: flex; align-items: center; gap: 28px; }
+.pl-lang { display: flex; gap: 4px; }
+.pl-lang button { padding: 8px 12px 9px; }
+.pl-lang button.on { color: var(--white); box-shadow: inset 0 -2px 0 var(--white); }
+#player .pl-sound { padding: 8px 12px 9px; }
+#player .pl-sound.on { color: var(--white); }
+.pl-bar { left: 96px; right: 96px; bottom: 14px; height: 52px; display: flex; align-items: center; gap: 22px; }
+#player .pl-play { color: var(--white); padding: 10px; margin: 0 -10px; display: flex; }
+.pl-time { font-family: var(--mono); font-weight: 500; font-size: 20px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-track { flex: 1; height: 52px; display: flex; align-items: center; gap: 5px; cursor: pointer; touch-action: none; }
+.pl-seg { position: relative; height: 4px; background: rgba(132, 147, 166, 0.38); }
+.pl-seg.on { height: 6px; }
+.pl-seg.hover { background: rgba(132, 147, 166, 0.72); }
+.pl-seg i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--white); }
+/* 右端的章节位：平时说正在放的这一章；指针停在时间条上时改说指针下的那一章和那一秒（宽度由脚本按最长的内容定好，内容变了也不挤动时间条） */
+.pl-chap { flex: none; min-width: 330px; text-align: right; font-size: 20px; color: var(--soft); white-space: nowrap; }
+.pl-chap b { font-family: var(--mono); font-weight: 500; color: var(--white); margin-right: 12px; }
+.pl-chap span { font-family: var(--mono); font-weight: 500; color: var(--white); margin-left: 16px; }
+.pl-chap.hover { color: var(--white); }

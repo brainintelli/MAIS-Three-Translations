@@ -1,0 +1,184 @@
+{
+  "file": "out/audio/film.wav",
+  "sampleRate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "seconds": 148,
+  "lufs": -16.01,
+  "peakDb": -2.5,
+  "rawLufs": -27.42,
+  "gainDb": 11.53,
+  "prePeakDb": 1.07,
+  "limitedSamples": 621,
+  "maxReductionDb": 3.57,
+  "grains": 74947,
+  "blips": 731,
+  "ticks": 269,
+  "shots": [
+    {
+      "n": 1,
+      "key": "open",
+      "from": 0.3,
+      "to": 6.47,
+      "lufs": -14.5,
+      "grains": 165,
+      "blips": 1,
+      "ticks": 21
+    },
+    {
+      "n": 2,
+      "key": "chip",
+      "from": 6.47,
+      "to": 12.97,
+      "lufs": -13.97,
+      "grains": 138,
+      "blips": 0,
+      "ticks": 122
+    },
+    {
+      "n": 3,
+      "key": "loops",
+      "from": 12.97,
+      "to": 20.27,
+      "lufs": -14.08,
+      "grains": 164,
+      "blips": 2,
+      "ticks": 0
+    },
+    {
+      "n": 4,
+      "key": "map",
+      "from": 20.27,
+      "to": 35.67,
+      "lufs": -15.49,
+      "grains": 167,
+      "blips": 1,
+      "ticks": 0
+    },
+    {
+      "n": 5,
+      "key": "deal",
+      "from": 35.67,
+      "to": 42.73,
+      "lufs": -13.95,
+      "grains": 287,
+      "blips": 4,
+      "ticks": 0
+    },
+    {
+      "n": 6,
+      "key": "play",
+      "from": 42.73,
+      "to": 52.03,
+      "lufs": -12.98,
+      "grains": 304,
+      "blips": 0,
+      "ticks": 110
+    },
+    {
+      "n": 7,
+      "key": "rule",
+      "from": 52.03,
+      "to": 60.03,
+      "lufs": -18.83,
+      "grains": 128,
+      "blips": 0,
+      "ticks": 0
+    },
+    {
+      "n": 8,
+      "key": "rhythm",
+      "from": 60.03,
+      "to": 73.1,
+      "lufs": -16.57,
+      "grains": 36070,
+      "blips": 398,
+      "ticks": 0
+    },
+    {
+      "n": 9,
+      "key": "rounds",
+      "from": 73.1,
+      "to": 78.2,
+      "lufs": -18.86,
+      "grains": 90,
+      "blips": 0,
+      "ticks": 0
+    },
+    {
+      "n": 10,
+      "key": "p90",
+      "from": 78.2,
+      "to": 91.17,
+      "lufs": -18,
+      "grains": 201,
+      "blips": 0,
+      "ticks": 0
+    },
+    {
+      "n": 11,
+      "key": "sttc",
+      "from": 91.17,
+      "to": 107.17,
+      "lufs": -17.88,
+      "grains": 320,
+      "blips": 0,
+      "ticks": 0
+    },
+    {
+      "n": 12,
+      "key": "multi",
+      "from": 107.17,
+      "to": 130.47,
+      "lufs": -16.53,
+      "grains": 36660,
+      "blips": 324,
+      "ticks": 0
+    },
+    {
+      "n": 13,
+      "key": "code",
+      "from": 130.47,
+      "to": 140.3,
+      "lufs": -16.55,
+      "grains": 146,
+      "blips": 1,
+      "ticks": 16
+    },
+    {
+      "n": 0,
+      "key": "outro",
+      "from": 140.3,
+      "to": 142.5,
+      "lufs": -20.97,
+      "grains": 20,
+      "blips": 0,
+      "ticks": 0
+    },
+    {
+      "n": 0,
+      "key": "end",
+      "from": 142.5,
+      "to": 148,
+      "lufs": -21.45,
+      "grains": 87,
+      "blips": 0,
+      "ticks": 0
+    }
+  ],
+  "sha256": "b67c5652648782e582c887ba866108cbb042805d7849e69f3993d1123cc2cdf3",
+  "simSha256": "d6b6193717b4d9c89a1e0de2d0d17b30270baf84e9e1056a5ac040faad186fe9",
+  "captionsSha256": "b0cb8d63a1c0df601b9e6443ffc16eb32cf4300464139ecb372bcd8115d6e706",
+  "eventsSha256": "ef50b1f9f9d6aebe564a0be32134cddc7e2761c697b64763605e436840946423",
+  "codeSha256": {
+    "synth": "4dacc30985f5526c9bc70016a044eba036796612379329a9a515d41ea2f98d1d",
+    "score": "9896dbbc876af481c8bdb2a8ded39085513717901a7483732887542cb50f6985"
+  },
+  "web": {
+    "file": "public/audio/film.m4a",
+    "bytes": 3706155,
+    "sha256": "faf0c06d392169790394a43bc53630e4d7680f929760754f8953fc64756ed18b",
+    "lufs": -16.1,
+    "truePeakDb": -2
+  }
+}
