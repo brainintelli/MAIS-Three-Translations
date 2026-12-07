@@ -45,7 +45,7 @@ Please read the film with these limits in mind.
 
 ## Watch it
 
-- **Video:** the English cut plays at the top of this page (720p, with sound). The full-quality 1080p file is attached to the [latest release](https://github.com/brainintelli/MAIS-Three-Translations/releases).
+- **Video:** the English cut plays at the top of this page (720p). GitHub starts it muted, so turn the sound on in the player. The full-quality 1080p file is attached to the [latest release](https://github.com/brainintelli/MAIS-Three-Translations/releases).
 - **Web page:** build and serve it locally (below). The page has a chapter bar, play and pause, a language switch (Chinese, English, or both) and a sound switch that is off by default.
 
 ![Chapter 7: a third tissue in the judge's seat, with every signal passing through the computer](media/12-players-and-a-judge.jpg)

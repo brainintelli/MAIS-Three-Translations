@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/2ea3e7a3-9bee-4f81-80a4-c51c8d30f023
 
 ## 怎么看
 
-- **视频**：本页顶部可以直接播放英文版（720p，有声）。1080p 的高清文件挂在[最新的 release](https://github.com/brainintelli/MAIS-Three-Translations/releases) 上。
+- **视频**：本页顶部可以直接播放英文版（720p）。GitHub 的播放器默认静音，要听声音请在播放器上打开。1080p 的高清文件挂在[最新的 release](https://github.com/brainintelli/MAIS-Three-Translations/releases) 上。
 - **网页**：在本机构建后打开（见下）。页面有章节时间条、播放暂停、语言切换（中文、英文、双语）和声音开关（默认关）。
 
 ![第 7 章：第三块组织坐上裁判的位置，每个信号都经过计算机](media/12-players-and-a-judge.jpg)
